@@ -1,0 +1,97 @@
+/* --- 1. RESET: Limpiamos los espacios que el navegador trae por defecto --- */
+* {
+    margin: 0;                   /* Quita el espacio externo */
+    padding: 0;                  /* Quita el espacio interno */
+    box-sizing: border-box;      /* Para que el padding no afecte el ancho total */
+    font-family: 'Segoe UI', Arial, sans-serif; /* Fuente tipo sistema, limpia */
+}
+
+/* --- 2. ESTRUCTURA GLOBAL: El esqueleto de la página --- */
+#layaout-principal {
+    display: grid;               /* Activamos el modo rejilla/grid */
+    /* Definimos 2 columnas: 200px para el menú y el resto (1fr) para el contenido */
+    grid-template-columns: 200px 1fr; 
+    /* Definimos 3 filas: Cabecera(70px), Centro(lo que sobre 1fr) y Pie(45px) */
+    grid-template-rows: 70px 1fr 45px; 
+    min-height: 100vh;           /* Altura mínima: 100% de la pantalla visible */
+}
+
+/* --- 3. HEADER (CABECERA) --- */
+.top-superior {
+    grid-column: 1 / 3;          /* Se expande desde la columna 1 hasta la 3 */
+    background-color: #1a1a1a;   /* Color Negro oscuro */
+    color: white;                /* Texto blanco */
+    display: flex;               /* Usamos flexbox para alinear el texto */
+    align-items: center;         /* Centra el texto verticalmente */
+    padding-left: 25px;          /* Espacio a la izquierda del título */
+    border-bottom: 3px solid #27ae60; /* Línea verde decorativa inferior */
+}
+
+.titulo1 {
+    font-size: 20px;             /* Tamaño de la letra del título */
+    font-weight: bold;
+}
+
+/* --- 4. BARRA LATERAL (MENÚ) --- */
+.top-izquierdo {
+    background-color: #f2f2f2;   /* Color Gris claro */
+    padding: 30px 15px;          /* Espacio interno (arriba/abajo y lados) */
+    border-right: 1px solid #d1d1d1; /* Línea divisoria gris a la derecha */
+}
+
+.top-izquierdo ul {
+    list-style: none;            /* Quita los puntos de la lista */
+}
+
+.top-izquierdo li {
+    margin-bottom: 15px;         /* Separa los elementos del menú entre sí */
+}
+
+.top-izquierdo a {
+    text-decoration: none;       /* Quita el subrayado de los links */
+    color: #333;                 /* Texto gris oscuro */
+    font-weight: bold;           /* Letra negrita */
+    display: block;              /* Hace que el link sea como un botón (todo el ancho) */
+    padding: 10px;               /* Área de clic más grande */
+    border-radius: 5px;          /* Esquinas un poco redondeadas */
+    transition: 0.3s ease;       /* Hace que el cambio de color sea suave */
+}
+
+/* Efecto al pasar el mouse por el menú */
+.top-izquierdo a:hover {
+    background-color: #27ae60;   /* Fondo cambia a Verde */
+    color: white;                /* Letra cambia a Blanco */
+    padding-top: 30px;    /* Espacio arriba para que no pegue con el header */
+    padding-left: 25px;   /* El espacio a la izquierda */
+    padding-right: 15px;  /* Un poco de espacio a la derecha por si acaso */
+    border-right: 1px solid #d1d1d1;
+}
+
+/* --- 5. CONTENIDO CENTRAL --- */
+.top-central {
+    background-color: white;     /* Fondo blanco para mejor lectura */
+    padding: 40px;               /* Espacio alrededor del texto */
+}
+
+
+#Contenido {
+    border: 2px solid #27ae60;  /* Línea sólida verde */
+    padding: 25px;
+    background-color: #ffffff;
+    max-width: 600px;
+    border-radius: 12px;        /* Bordes más redondeados */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); /* Sombra muy sutil */
+    line-height: 1.6;
+}
+
+
+/* --- 6. FOOTER (PIE DE PÁGINA) --- */
+.top-inferior {
+    grid-column: 1 / 3;          /* Se expande por todo el ancho */
+    background-color: #27ae60;   /* Color Verde UNEFA */
+    color: white;                /* Letra blanca */
+    display: flex;               /* Flexbox para centrar contenido */
+    align-items: center;         /* Centra verticalmente */
+    justify-content: center;     /* Centra horizontalmente */
+    font-size: 13px;             /* Letra más pequeña para el pie */
+}
